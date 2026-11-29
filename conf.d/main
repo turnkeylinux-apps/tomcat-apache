@@ -16,3 +16,7 @@ done
 sed -i "s|HOSTNAME_DESC|Tomcat Apache|g" $WEBROOT/index.jsp
 sed -i "s|HOSTNAME|tomcat-apache|g" $WEBROOT/index.jsp
 sed -i "s|tomcat-9.0-doc|tomcat-10.1-doc|g" $WEBROOT/index.jsp
+sed -i '/Tomcat administrative account:/a\                        <li>After deploying a WAR, add a JkMount pair for its context path in <code>/etc/tomcat10/mod_jk.conf</code> and reload Apache. Copy an existing pair as a template.</li>' "$WEBROOT/index.jsp"
+sed -i '/<head>/a\        <meta name="viewport" content="width=device-width, initial-scale=1">' "$WEBROOT/index.jsp"
+sed -i 's/width: 520px;/width: 520px; max-width: 100%;/' "$WEBROOT/css/base.css"
+printf '\n.fragment-content h2 { clear: both; }\n.fragment-content > div:empty { display: none; }\n' >> "$WEBROOT/css/base.css"

@@ -40,6 +40,16 @@ and on top of that:
 - SSL support out of the box.
 - Includes Webmin modules for configuring Apache2 and MariaDB.
 
+After deploying an application, add its context path to
+``/etc/tomcat10/mod_jk.conf`` so Apache can serve it. For an application
+deployed at ``/example``, add::
+
+    JkMount /example    ajp13_worker
+    JkMount /example/*  ajp13_worker
+
+Check the configuration with ``apache2ctl configtest`` and apply it with
+``systemctl reload apache2``. Visit ``https://your-server/example/``.
+
 See the `Tomcat on Apache docs`_ for further details.
 
 Credentials *(passwords set at first boot)*
